@@ -23,5 +23,23 @@ int main(){
         }
     }
 
+    // Promedio por estudiante
+    for(i=0; i<A; i++){
+        promedioEst[i]=0;
+        for(j=0; j<B; j++){
+            promedioEst[i]+=notas[i][j];
+        }
+        promedioEst[i]=promedioEst[i]/B;
+    }
+
+    // Promedio por asignatura
+    for(j=0; j<B; j++){
+        promedioAsig[j]=0;
+        for(i=0; i<A; i++){
+            promedioAsig[j]+=notas[i][j];
+        }
+        promedioAsig[j]=promedioAsig[j]/A;
+    }
+
     return 0;
 }
