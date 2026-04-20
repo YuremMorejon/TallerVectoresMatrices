@@ -23,7 +23,6 @@ int main(){
         }
     }
 
-    // Promedio por estudiante
     for(i=0; i<A; i++){
         promedioEst[i]=0;
         for(j=0; j<B; j++){
@@ -32,7 +31,6 @@ int main(){
         promedioEst[i]=promedioEst[i]/B;
     }
 
-    // Promedio por asignatura
     for(j=0; j<B; j++){
         promedioAsig[j]=0;
         for(i=0; i<A; i++){
@@ -40,6 +38,22 @@ int main(){
         }
         promedioAsig[j]=promedioAsig[j]/A;
     }
+for(i=0; i<A; i++){
+        maxEst[i]=notas[i][0];
+        minEst[i]=notas[i][0];
+        for(j=1; j<B; j++){
+            if(notas[i][j]>maxEst[i]) maxEst[i]=notas[i][j];
+            if(notas[i][j]<minEst[i]) minEst[i]=notas[i][j];
+        }
+    }
 
+    for(j=0; j<B; j++){
+        maxAsig[j]=notas[0][j];
+        minAsig[j]=notas[0][j];
+        for(i=1; i<A; i++){
+            if(notas[i][j]>maxAsig[j]) maxAsig[j]=notas[i][j];
+            if(notas[i][j]<minAsig[j]) minAsig[j]=notas[i][j];
+        }
+    }
     return 0;
 }
