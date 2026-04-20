@@ -4,6 +4,9 @@ int main(){
     int A=5;
     int B=3;
     float notas[5][3];
+    float promedioEst[5], promedioAsig[3];
+    float maxEst[5], minEst[5], maxAsig[3], minAsig[3];
+    int aprobados[3], reprobados[3];
     int i,j;
 
     printf("Sistema de Calificaciones\n");
@@ -54,6 +57,41 @@ for(i=0; i<A; i++){
             if(notas[i][j]>maxAsig[j]) maxAsig[j]=notas[i][j];
             if(notas[i][j]<minAsig[j]) minAsig[j]=notas[i][j];
         }
+    }
+    for(j=0; j<B; j++){
+        aprobados[j]=0;
+        reprobados[j]=0;
+        for(i=0; i<A; i++){
+            if(notas[i][j]>=6) aprobados[j]++;
+            else reprobados[j]++;
+        }
+    }
+
+    printf("\n RESULTADOS \n");
+
+    printf(" Promedios por estudiante \n");
+    for(i=0; i<A; i++){
+        printf("Estudiante %d: %.2f\n", i+1, promedioEst[i]);
+    }
+
+    printf("\n Promedios por asignatura \n");
+    for(j=0; j<B; j++){
+        printf("Asignatura %d: %.2f\n", j+1, promedioAsig[j]);
+    }
+
+    printf("\n Notas mas altas y bajas por estudiante \n");
+    for(i=0; i<A; i++){
+        printf("Estudiante %d: Max=%.2f | Min=%.2f\n", i+1, maxEst[i], minEst[i]);
+    }
+
+    printf("\n Notas mas altas y bajas por asignatura \n");
+    for(j=0; j<B; j++){
+        printf("Asignatura %d: Max=%.2f | Min=%.2f\n", j+1, maxAsig[j], minAsig[j]);
+    }
+
+    printf("\n Aprobados y reprobados por asignatura \n");
+    for(j=0; j<B; j++){
+        printf("Asignatura %d: Aprobados=%d | Reprobados=%d\n", j+1, aprobados[j], reprobados[j]);
     }
     return 0;
 }
